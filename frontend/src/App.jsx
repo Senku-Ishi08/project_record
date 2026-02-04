@@ -2,7 +2,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
-
+import './index.css'  // This line MUST exist
 import Home from './pages/resident/Home';
 import ProjectList from './pages/resident/ProjectList';
 import ProjectDetails from './pages/resident/ProjectDetails';
