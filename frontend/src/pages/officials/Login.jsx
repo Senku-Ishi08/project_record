@@ -137,12 +137,22 @@ const Login = () => {
               <div className="w-full border-t border-gray-300"></div>
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="px-2 bg-white text-gray-400">Authorized personnel only</span>
+              <span className="px-2 bg-white text-gray-400">New official?</span>
             </div>
           </div>
 
-          {/* Return to Public Dashboard */}
+          {/* Sign Up Link */}
           <div className="text-center">
+            <Link 
+              to="/signup" 
+              className="text-sm text-blue-600 hover:text-blue-800 font-medium"
+            >
+              Create an official account
+            </Link>
+          </div>
+
+          {/* Return to Public Dashboard */}
+          <div className="text-center mt-4">
             <Link 
               to="/" 
               className="text-sm text-gray-600 hover:text-gray-800"

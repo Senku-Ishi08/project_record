@@ -102,7 +102,7 @@ const Home = () => {
   
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-16">
+      <section className="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-16 pb-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             Transparent Governance for Bolasi
@@ -113,16 +113,16 @@ const Home = () => {
           </p>
           
           {/* Search Bar */}
-          <div className="max-w-2xl mx-auto">
-            <div className="flex gap-2">
+          <div className="max-w-3xl mx-auto">
+            <div className="bg-white rounded-xl shadow-lg p-2 flex gap-2">
               <input
                 type="text"
                 placeholder="Search projects by name, location, or keyword..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="flex-1 px-4 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="flex-1 px-4 py-2 text-gray-900 focus:outline-none bg-transparent"
               />
-              <button className="px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-semibold transition">
+              <button className="px-8 py-2.5 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium transition whitespace-nowrap">
                 Search Records
               </button>
             </div>
@@ -131,10 +131,10 @@ const Home = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {stats.map((stat, index) => (
-            <div key={index} className="bg-white rounded-lg shadow-md p-6 text-center border border-gray-200">
+            <div key={index} className="bg-white rounded-xl shadow-lg p-6 text-center border border-gray-100">
               <div className="text-3xl font-bold text-blue-700 mb-1">{stat.value}</div>
               <div className="text-sm text-gray-600">{stat.label}</div>
             </div>
