@@ -6,6 +6,7 @@ contract ProjectRecord {
         string id;
         string hash;
         string status;
+        string projectStage;
         uint256 timestamp;
         uint256 amount; // Track ETH received
         address uploader; // Track who uploaded
@@ -22,10 +23,10 @@ contract ProjectRecord {
         owner = msg.sender;
     }
 
-    function addProject(string memory _id, string memory _hash, string memory _status) public payable {
+    function addProject(string memory _id, string memory _hash, string memory _status, string memory _projectStage) public payable {
         require(msg.value > 0, "Must send ETH with project");
         
-        projects.push(Project(_id, _hash, _status, block.timestamp, msg.value, msg.sender));
+        projects.push(Project(_id, _hash, _status, _projectStage, block.timestamp, msg.value, msg.sender));
         totalFunds += msg.value;
         
         emit ProjectAdded(_id, msg.value, msg.sender);

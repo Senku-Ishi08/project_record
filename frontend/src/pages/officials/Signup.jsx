@@ -23,6 +23,15 @@ const Signup = () => {
     }
   }, [resendTimer]);
 
+  // Password requirement checks
+  const passwordRules = [
+    { label: 'At least 10 characters',     test: (p) => p.length >= 10 },
+    { label: '1 uppercase letter',          test: (p) => /[A-Z]/.test(p) },
+    { label: '1 lowercase letter',          test: (p) => /[a-z]/.test(p) },
+    { label: '1 number',                    test: (p) => /[0-9]/.test(p) },
+    { label: '1 special character',         test: (p) => /[^A-Za-z0-9]/.test(p) },
+  ];
+
   const handleSendCode = async (e) => {
     e.preventDefault();
     setError('');
@@ -38,8 +47,8 @@ const Signup = () => {
       return;
     }
 
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
+    if (password.length < 10) {
+      setError('Password must be at least 10 characters');
       return;
     }
 
@@ -50,7 +59,7 @@ const Signup = () => {
       setResendTimer(60); // 60 seconds cooldown
     } catch (err) {
       console.error('Send code error:', err);
-      setError(err.response?.data?.message || 'Failed to send verification code');
+      setError(err.response?.data?.message || err.message || 'Failed to send verification code');
     } finally {
       setLoading(false);
     }
@@ -77,7 +86,7 @@ const Signup = () => {
       navigate('/dashboard');
     } catch (err) {
       console.error('Verification error:', err);
-      setError(err.response?.data?.message || 'Verification failed');
+      setError(err.response?.data?.message || err.message || 'Verification failed');
     } finally {
       setLoading(false);
     }
@@ -91,7 +100,7 @@ const Signup = () => {
       setResendTimer(60);
       setError(''); // Clear any previous errors
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to resend code');
+      setError(err.response?.data?.message || err.message || 'Failed to resend code');
     } finally {
       setLoading(false);
     }
@@ -145,6 +154,20 @@ const Signup = () => {
                     className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     required
                   />
+                  {/* Password requirements checklist */}
+                  {password.length > 0 && (
+                    <ul className="mt-2 space-y-1">
+                      {passwordRules.map((rule) => {
+                        const passed = rule.test(password);
+                        return (
+                          <li key={rule.label} className={`flex items-center gap-2 text-xs ${passed ? 'text-green-600' : 'text-red-500'}`}>
+                            <span>{passed ? '✓' : '✗'}</span>
+                            <span>{rule.label}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>

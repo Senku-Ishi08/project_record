@@ -15,6 +15,12 @@ const Dashboard = () => {
     fetchProjects();
   }, []);
 
+  // Format date helper function
+  const formatDate = (date) => {
+    if (!date) return 'N/A';
+    return new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  };
+
   const handleLogout = () => {
     localStorage.removeItem('token');
     navigate('/login');
@@ -49,23 +55,34 @@ const Dashboard = () => {
             <p className="text-gray-600 text-lg">No projects uploaded yet. Start by uploading your first project!</p>
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-            <div className="p-6 border-b border-gray-200">
-              <h3 className="text-xl font-bold text-gray-800">Project Overview</h3>
-            </div>
-            <ul className="divide-y divide-gray-200">
-              {projects.map(p => (
-                <li key={p._id} className="p-6 hover:bg-gray-50 transition flex justify-between items-center">
-                  <div className="flex-1">
-                    <h4 className="font-semibold text-gray-800 text-lg">{p.title}</h4>
-                    <p className="text-sm text-gray-600 mt-1">Budget: ₱{p.budget?.toLocaleString()}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {projects.map(p => (
+              <div key={p._id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
+                <div className="p-6 border-b border-gray-200">
+                  <div className="flex justify-between items-start mb-4">
+                    <h4 className="font-semibold text-gray-800 text-lg flex-1 mr-4">{p.title}</h4>
+                    <span className={`font-bold px-4 py-2 rounded-full text-sm flex-shrink-0 ${p.status === 'Green' ? 'bg-green-100 text-green-700' : p.status === 'Yellow' ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'}`}>
+                      {p.status}
+                    </span>
                   </div>
-                  <span className={`font-bold px-4 py-2 rounded-full text-sm ${p.status === 'Green' ? 'bg-green-100 text-green-700' : p.status === 'Yellow' ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'}`}>
-                    {p.status}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                  <p className="text-sm text-gray-600">{p.description || 'No description'}</p>
+                </div>
+                <div className="px-6 py-4 space-y-3">
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-medium text-gray-600 flex-shrink-0">Budget:</span>
+                    <span className="text-lg font-bold text-blue-600">₱{p.budget?.toLocaleString() || 0}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-medium text-gray-600 flex-shrink-0">📅 Start:</span>
+                    <span className="text-sm text-gray-700">{formatDate(p.startDate)}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-medium text-gray-600 flex-shrink-0">📅 Target:</span>
+                    <span className="text-sm text-gray-700">{formatDate(p.targetCompletion)}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </div>

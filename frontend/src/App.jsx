@@ -10,6 +10,7 @@ import Signup from './pages/officials/Signup';
 import Dashboard from './pages/officials/Dashboard';
 import ProjectUpload from './pages/officials/ProjectUpload';
 import Verification from './pages/officials/Verification';
+import About from "./pages/resident/About";
 
 const AppContent = () => {
   const location = useLocation();
@@ -19,7 +20,8 @@ const AppContent = () => {
     <>
       {!hideNavbar && <Navbar />}
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/home" element={<Home />} />
         <Route path="/projects" element={<ProjectList />} />
         <Route path="/projects/:id" element={<ProjectDetails />} />
         <Route path="/login" element={<Login />} />

@@ -7,6 +7,7 @@ const ProjectUpload = () => {
   const [budget, setBudget] = useState('');
   const [startDate, setStartDate] = useState('');
   const [targetCompletion, setTargetCompletion] = useState('');
+  const [projectStage, setProjectStage] = useState('Ongoing');
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -70,6 +71,19 @@ const ProjectUpload = () => {
       return;
     }
 
+    if (!startDate || !targetCompletion) {
+      setError('Start Date and Target Completion Date are required');
+      return;
+    }
+
+    // Validate that Target Completion Date is not earlier than Start Date
+    const start = new Date(startDate);
+    const target = new Date(targetCompletion);
+    if (target < start) {
+      setError('Target Completion Date cannot be earlier than Start Date');
+      return;
+    }
+
     setLoading(true);
     try {
       const formData = new FormData();
@@ -78,6 +92,7 @@ const ProjectUpload = () => {
       formData.append('budget', budget);
       formData.append('startDate', startDate);
       formData.append('targetCompletion', targetCompletion);
+      formData.append('projectStage', projectStage);
       
       if (file) {
         formData.append('file', file);
@@ -92,6 +107,7 @@ const ProjectUpload = () => {
       setBudget('');
       setStartDate('');
       setTargetCompletion('');
+      setProjectStage('Ongoing');
       setFile(null);
     } catch (err) {
       setError(err.response?.data?.message || 'Upload failed. Please check your blockchain connection.');
@@ -189,27 +205,45 @@ const ProjectUpload = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Start Date
+                  📅 Start Date <span className="text-red-500">*</span>
                 </label>
                 <input 
                   type="date" 
                   value={startDate} 
                   onChange={e => setStartDate(e.target.value)} 
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                  required
                 />
               </div>
               
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Target Completion
+                  📅 Target Completion Date <span className="text-red-500">*</span>
                 </label>
                 <input 
                   type="date" 
                   value={targetCompletion} 
                   onChange={e => setTargetCompletion(e.target.value)} 
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                  required
                 />
               </div>
+            </div>
+
+            {/* Project Stage */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Project Stage <span className="text-red-500">*</span>
+              </label>
+              <select 
+                value={projectStage} 
+                onChange={e => setProjectStage(e.target.value)} 
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                required
+              >
+                <option value="Ongoing">🔵 Ongoing</option>
+                <option value="Completed">🟣 Completed</option>
+              </select>
             </div>
 
             {/* File Upload */}
