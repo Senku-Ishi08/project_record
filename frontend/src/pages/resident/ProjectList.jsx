@@ -29,8 +29,8 @@ const ProjectList = () => {
     switch(statusLower) {
       case 'completed':
         return {
-          bg: 'bg-green-100',
-          text: 'text-green-700',
+          bg: 'bg-purple-100',
+          text: 'text-purple-700',
           icon: '✓',
           label: 'completed'
         };
@@ -40,13 +40,6 @@ const ProjectList = () => {
           text: 'text-blue-700',
           icon: '⟳',
           label: 'ongoing'
-        };
-      case 'planned':
-        return {
-          bg: 'bg-purple-100',
-          text: 'text-purple-700',
-          icon: '◷',
-          label: 'planned'
         };
       default:
         return {
@@ -73,9 +66,8 @@ const ProjectList = () => {
       return (
         <div className="flex items-center gap-1 text-orange-600 text-xs font-medium">
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
           </svg>
-          Pending Verification
+          
         </div>
       );
     }
@@ -125,27 +117,17 @@ const ProjectList = () => {
                     : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
                 }`}
               >
-                ongoing
+                🔵 ongoing
               </button>
               <button
                 onClick={() => setFilterStatus('completed')}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition ${
                   filterStatus === 'completed' 
-                    ? 'bg-green-100 text-green-700 border border-green-300' 
-                    : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                completed
-              </button>
-              <button
-                onClick={() => setFilterStatus('planned')}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition ${
-                  filterStatus === 'planned' 
                     ? 'bg-purple-100 text-purple-700 border border-purple-300' 
                     : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
                 }`}
               >
-                planned
+                🟣 completed
               </button>
             </div>
           </div>
@@ -172,7 +154,7 @@ const ProjectList = () => {
                   {/* Status Badge */}
                   <div className="flex items-center justify-between mb-4">
                     <span className={`px-3 py-1 rounded-full text-xs font-medium ${statusBadge.bg} ${statusBadge.text}`}>
-                      {statusBadge.label}
+                      {statusBadge.label === 'ongoing' ? '🔵' : '🟣'} {statusBadge.label}
                     </span>
                     {getVerificationBadge(project.status)}
                   </div>

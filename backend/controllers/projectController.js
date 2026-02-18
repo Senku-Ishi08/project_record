@@ -5,7 +5,7 @@ const { addProjectOnChain } = require('../utils/blockchain');
 
 const addProject = async (req, res) => {
   try {
-    const { title, description, budget, documentUrl } = req.body;
+    const { title, description, budget, documentUrl, startDate, targetCompletion, projectStage } = req.body;
     const file = req.file; // Handle file upload
     
     // Use uploaded file or provided documentUrl
@@ -22,8 +22,11 @@ const addProject = async (req, res) => {
       title, 
       description, 
       budget: parseInt(budget), 
+      startDate: new Date(startDate),
+      targetCompletion: new Date(targetCompletion),
       documentUrl: finalDocUrl, 
       status,
+      projectStage: projectStage || 'Ongoing',
       fileName: file ? file.filename : null,
       hash: Date.now().toString(16) // Generate hash for blockchain
     });

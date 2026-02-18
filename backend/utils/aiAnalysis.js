@@ -1,45 +1,56 @@
-const OpenAI = require("openai");
+require("dotenv").config();
+const { CohereClient } = require("cohere-ai");
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
+const cohere = new CohereClient({
+  token: process.env.COHERE_API_KEY,
 });
 
 async function analyzeBudget(project) {
   try {
-    const prompt = `
-Project Budget: ${project.budget}
+    const prompt = `Project Budget: ${project.budget}
 Amount Spent: ${project.spent}
+Project Title: ${project.title}
+Country: ${project.country}
 
-Classify the risk level STRICTLY as one of the following:
-Green – Budget usage normal
-Yellow – Potential risk
-Red – High risk or anomaly
+Analyze whether this project could be fraudulent. Consider:
+- If the budget is unusually high or low for the project type
+- If spending patterns are suspicious
+- Any inconsistencies in project title, description, or budget
 
-Respond with ONLY one word:
-Green OR Yellow OR Red
-`;
+Classify strictly as one of:
+- Low risk
+- Suspicious / Might be Fraud
+- High risk / Likely Fraud
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
-      messages: [
-        { role: "user", content: prompt }
-      ]
+Respond with ONLY one of these exact phrases.`;
+
+    // 🔹 Use Chat API, not generate()
+    const response = await cohere.chat({
+      model: "command-a-03-2025",
+      message: prompt,
+      maxTokens: 50,
     });
 
-    return response.choices[0].message.content.trim();
+    const text = response.text.trim();
+
+    // Return exactly the AI output if it matches one of the 3 allowed phrases
+    const match = text.match(
+      /Low risk|Suspicious \/ Might be Fraud|High risk \/ Likely Fraud/i
+    );
+
+    if (match) return match[0];
+
+    throw new Error("Unexpected model output");
+
   } catch (error) {
-    console.error('OpenAI API Error:', error.message);
-    
-    // Fallback logic if API fails
-    if (error.status === 429) {
-      console.warn('⚠️  OpenAI quota exceeded. Using fallback analysis.');
-    }
-    
-    // Default analysis: use budget percentage
+    console.error("Cohere API error:", error.message);
+
+    // Fallback: smarter threshold logic
+    if (project.budget > 1000000) return "Suspicious / Might be Fraud";
     const budgetUsed = (project.spent / project.budget) * 100;
-    if (budgetUsed > 80) return 'Red';
-    if (budgetUsed > 50) return 'Yellow';
-    return 'Green';
+    if (budgetUsed > 80) return "High risk / Likely Fraud";
+    if (budgetUsed > 50) return "Suspicious / Might be Fraud";
+    return "Low risk";
   }
 }
 

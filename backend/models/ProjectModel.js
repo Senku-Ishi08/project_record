@@ -6,7 +6,22 @@ const projectSchema = new mongoose.Schema({
   description: { type: String },
   budget: { type: Number },
   spent: { type: Number, default: 0 },
-  status: { type: String, enum: ['Green', 'Yellow', 'Red'], default: 'Green' },
+  status: {
+    type: String,
+    enum: [
+      'Low risk',
+      'Suspicious / Might be Fraud',
+      'High risk / Likely Fraud'
+    ],
+    default: 'Low risk'
+  },
+  projectStage: {
+    type: String,
+    enum: ['Ongoing', 'Completed'],
+    default: 'Ongoing'
+  },
+  startDate: { type: Date, required: true },
+  targetCompletion: { type: Date, required: true },
   documentUrl: { type: String },
   fileName: { type: String },
   txHash: { type: String },
