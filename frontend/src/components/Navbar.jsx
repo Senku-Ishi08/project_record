@@ -53,13 +53,13 @@ const Navbar = () => {
           {/* Navigation Links */}
           <nav className="hidden md:flex items-center space-x-8">
             <Link 
-              to="/projects" 
+              to="/home" 
               className="text-gray-600 hoverhomeay-900 transition font-medium"
             >
               Projects
             </Link>
             <Link
-              to="/transparency" 
+              to="/projects" 
               className="text-gray-600 hover:text-gray-900 transition font-medium"
             >
               Transparency Board
@@ -78,14 +78,14 @@ const Navbar = () => {
                   to="/dashboard" 
                   className="text-gray-600 hover:text-gray-900 transition font-medium"
                 >
-                  Dashboard
+                  Add Project
                 </Link>
-                <Link 
+               {/* <Link 
                   to="/upload" 
                   className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition font-medium"
                 >
-                  Upload
-                </Link>
+                  Upload 
+                </Link>*/}
                 <button
                   onClick={handleLogout}
                   className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition font-medium"
@@ -96,9 +96,9 @@ const Navbar = () => {
             ) : (
               <Link 
                 to="/login" 
-                className="px-4 py-2 bg-blue-700 text-white rounded-md hover:bg-blue-800 transition font-medium"
+                className=""
               >
-                Official Login
+              
               </Link>
             )}
           </nav>

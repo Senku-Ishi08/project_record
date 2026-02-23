@@ -5,12 +5,14 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const connectDB = require('./config/db');
+const userRoutes = require('./routes/userRoutes');
 
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use('/api/users', userRoutes);
 
 // Create uploads directory if it doesn't exist
 const uploadsDir = path.join(__dirname, 'uploads');

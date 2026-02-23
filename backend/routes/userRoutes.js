@@ -5,14 +5,22 @@ const {
   sendVerificationCode, 
   verifyAndRegister 
 } = require('../controllers/userController');
+const {
+  userSendCodeValidators,
+  verifyAndRegisterValidators,
+  registerValidators,
+  loginValidators,
+  handleValidation
+} = require('../middleware/validation');
+
 const router = express.Router();
 
-// Email verification routes
-router.post('/signup/send-code', sendVerificationCode);
-router.post('/signup/verify', verifyAndRegister);
+// Email verification routes with validation
+router.post('/signup/send-code', userSendCodeValidators, handleValidation, sendVerificationCode);
+router.post('/signup/verify', verifyAndRegisterValidators, handleValidation, verifyAndRegister);
 
-// Original routes
-router.post('/register', registerUser);
-router.post('/login', loginUser);
+// Original routes with validation
+router.post('/register', registerValidators, handleValidation, registerUser);
+router.post('/login', loginValidators, handleValidation, loginUser);
 
 module.exports = router;
